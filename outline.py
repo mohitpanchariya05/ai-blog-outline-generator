@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""AI Blog Outline Generator.
+
+Turn a topic + target keyword into a ready-to-write SEO blog outline:
+meta title/description (with character counts), slug, H2/H3 structure,
+answer-first intro prompt, internal-link ideas, and an FAQ skeleton.
+
+Pure Python stdlib. No API keys, no network.
+
+Usage:
+  python3 outline.py --topic "AI agents for small business" \
+      --keyword "ai agents for small business" --audience "small business owners"
+  python3 outline.py --topic "GEO audit cost" --keyword "geo services cost in india" \
+      --words 1800 --output outline.md
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:70].rstrip("-")
+
+
+def title_case(text: str) -> str:
+    small = {"a", "an", "the", "for", "of", "in", "on", "to", "and", "vs"}
+    words = text.strip().split()
+    return " ".join(w if (i and w.lower() in small) else (w.upper() if w.lower() in {"ai","seo","geo","saas"} else w[:1].upper() + w[1:])
+                    for i, w in enumerate(words))
+
+
+def meta_title(topic: str, keyword: str, year: int = 2027) -> str:
+    base = title_case(topic)
+    candidate = f"{base}: Complete Guide ({year})"
+    if keyword.lower() not in candidate.lower() and len(keyword) + len(base) < 45:
+        candidate = f"{title_case(keyword)} — {base} ({year})"
+    return candidate[:60].rstrip(" -—:")
+
+
+def meta_description(topic: str, keyword: str, audience: str) -> str:
+    who = audience or "beginners"
+    desc = (f"Learn {topic.lower()} step by step. Practical {keyword} guide for {who}: "
+            f"what it is, how it works, costs, mistakes to avoid, and a simple action plan.")
+    return desc[:155].rsplit(" ",1)[0].rstrip(",;:") if len(desc)>155 else desc
+
+
+def build_outline(topic: str, keyword: str, audience: str = "", words: int = 1500) -> str:
+    t, k = topic.strip(), keyword.strip().lower()
+    who = audience.strip() or "beginners"
+    mt, md = meta_title(t, k), meta_description(t, k, who)
+    per_section = max(150, round(words / 7 / 50) * 50)
+    sections = [
+        (f"What Is {title_case(t)}? (Plain-English Definition)",
+         ["One-sentence definition a beginner can repeat",
+          f"Why {k} matters now, with one real example",
+          "Who it is for — and who should skip it"]),
+        (f"How {title_case(t)} Works, Step by Step",
+         ["Step 1–3 walkthrough with a small example",
+          "Tools or inputs needed before starting",
+          "What good output looks like (show, don't just tell)"]),
+        (f"{title_case(k)}: Options Compared",
+         ["Comparison table: option, best for, price, limits",
+          "Free vs paid — when paying is worth it",
+          "My honest recommendation for " + who]),
+        ("Costs, Time and What to Expect",
+         ["Realistic price ranges (label estimates as estimates)",
+          "Time to first result and ongoing effort",
+          "Hidden costs people forget"]),
+        ("Common Mistakes to Avoid",
+         ["Mistake 1: copying generic advice without testing",
+          "Mistake 2: skipping the basics / setup",
+          "Mistake 3: no measurement, so no improvement"]),
+        ("Simple Action Plan for This Week",
+         ["Day 1–2: setup checklist",
+          "Day 3–5: first small win",
+          "Day 6–7: measure, fix, repeat"]),
+    ]
+    lines = [
+        f"# {mt}", "",
+        f"- **Target keyword:** {k}",
+        f"- **Slug:** /{slugify(k)}/",
+        f"- **Audience:** {who}",
+        f"- **Target length:** ~{words} words (~{per_section} per main section)",
+        f"- **Meta title ({len(mt)}/60):** {mt}",
+        f"- **Meta description ({len(md)}/155):** {md}",
+        "",
+        "## Introduction (answer-first, ~120 words)",
+        f"- Open with the direct answer about {k} in the first 2 sentences.",
+        "- One practical example or number. Then: what this guide covers.",
+        "",
+    ]
+    for h2, bullets in sections:
+        lines.append(f"## {h2}")
+        lines += [f"- {b}" for b in bullets]
+        lines.append("")
+    lines += [
+        "## Internal links to add",
+        "- Link to your main service/product page related to this topic.",
+        "- Link to 2 related guides; link back from those guides to this post.",
+        "- One call to action at the end (checklist, audit, or contact).",
+        "",
+        "## FAQ",
+        f"### What is {k}?",
+        "_Answer in 2–3 sentences, plain English._", "",
+        f"### How much does {k} cost?",
+        "_Give a range, label estimates, link to the costs section._", "",
+        f"### Is {k} worth it for {who}?",
+        "_Honest yes/no with conditions — no hype._", "",
+        f"### How long does {k} take to show results?",
+        "_Realistic timeline, what to measure weekly._", "",
+        "## Conclusion",
+        "- Recap the action plan in 3 bullets. End with one clear next step.",
+        "",
+        "_Generated by ai-blog-outline-generator — a writing skeleton, "
+        "add your own examples, data and voice before publishing._", "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description="Generate an SEO blog outline in markdown.")
+    p.add_argument("--topic", required=True, help="Blog topic, e.g. 'AI agents for small business'")
+    p.add_argument("--keyword", required=True, help="Target keyword, e.g. 'ai agents for small business'")
+    p.add_argument("--audience", default="", help="Who it is for, e.g. 'small business owners'")
+    p.add_argument("--words", type=int, default=1500, help="Target word count (default 1500)")
+    p.add_argument("--output", help="Write markdown here (default: print to stdout)")
+    args = p.parse_args(argv)
+    if args.words < 300:
+        print("Error: --words should be at least 300", file=sys.stderr)
+        return 1
+    outline = build_outline(args.topic, args.keyword, args.audience, args.words)
+    if args.output:
+        Path(args.output).write_text(outline, encoding="utf-8")
+        print(f"Wrote {args.output}")
+    else:
+        print(outline)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
