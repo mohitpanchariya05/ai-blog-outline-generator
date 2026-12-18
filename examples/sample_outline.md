@@ -3,40 +3,47 @@
 - **Target keyword:** ai agents for small business
 - **Slug:** /ai-agents-for-small-business/
 - **Audience:** small business owners
-- **Target length:** ~1800 words (~250 per main section)
+- **Search intent:** informational — No strong buying signal. Teach first, sell softly at the end.
+- **Target length:** ~1800 words (per-section budget below)
 - **Meta title (51/60):** AI Agents for Small Business: Complete Guide (2027)
 - **Meta description (152/155):** Learn ai agents for small business step by step. Practical ai agents for small business guide for small business owners: what it is, how it works, costs
 
-## Introduction (answer-first, ~120 words)
+## Title variants (A/B test)
+
+- **A — Guide** (51/60): AI Agents for Small Business: Complete Guide (2027)
+- **B — Benefit** (60/60): AI Agents for Small Business: Practical Steps, Costs and Mis
+- **C — Question** (60/60): What Is AI Agents for Small Business? A Beginner-Friendly An
+
+## Introduction (answer-first, ~130 words)
 - Open with the direct answer about ai agents for small business in the first 2 sentences.
 - One practical example or number. Then: what this guide covers.
 
-## What Is AI Agents for Small Business? (Plain-English Definition)
+## What Is AI Agents for Small Business? (Plain-English Definition) (~270 words)
 - One-sentence definition a beginner can repeat
 - Why ai agents for small business matters now, with one real example
 - Who it is for — and who should skip it
 
-## How AI Agents for Small Business Works, Step by Step
+## How AI Agents for Small Business Works, Step by Step (~400 words)
 - Step 1–3 walkthrough with a small example
 - Tools or inputs needed before starting
 - What good output looks like (show, don't just tell)
 
-## AI Agents for Small Business: Options Compared
+## AI Agents for Small Business: Options Compared (~360 words)
 - Comparison table: option, best for, price, limits
 - Free vs paid — when paying is worth it
 - My honest recommendation for small business owners
 
-## Costs, Time and What to Expect
+## Costs, Time and What to Expect (~230 words)
 - Realistic price ranges (label estimates as estimates)
 - Time to first result and ongoing effort
 - Hidden costs people forget
 
-## Common Mistakes to Avoid
+## Common Mistakes to Avoid (~180 words)
 - Mistake 1: copying generic advice without testing
 - Mistake 2: skipping the basics / setup
 - Mistake 3: no measurement, so no improvement
 
-## Simple Action Plan for This Week
+## Simple Action Plan for This Week (~140 words)
 - Day 1–2: setup checklist
 - Day 3–5: first small win
 - Day 6–7: measure, fix, repeat
@@ -45,21 +52,65 @@
 - Link to your main service/product page related to this topic.
 - Link to 2 related guides; link back from those guides to this post.
 - One call to action at the end (checklist, audit, or contact).
+- Planning a cluster? Run with `--cluster` for the full linking map.
 
-## FAQ
+## FAQ (~90 words)
 ### What is ai agents for small business?
-_Answer in 2–3 sentences, plain English._
+_AI Agents for Small Business explained in 2–3 plain-English sentences, with one small real example._
 
 ### How much does ai agents for small business cost?
-_Give a range, label estimates, link to the costs section._
+_Give a realistic price range, label estimates as estimates, and link to the costs section of the article._
 
 ### Is ai agents for small business worth it for small business owners?
-_Honest yes/no with conditions — no hype._
+_Honest yes/no with the conditions where it pays off — no hype._
 
 ### How long does ai agents for small business take to show results?
-_Realistic timeline, what to measure weekly._
+_Realistic timeline, plus what to measure every week._
+
+## FAQ schema (JSON-LD — replace guidance answers before publishing)
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is ai agents for small business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI Agents for Small Business explained in 2–3 plain-English sentences, with one small real example."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does ai agents for small business cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give a realistic price range, label estimates as estimates, and link to the costs section of the article."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ai agents for small business worth it for small business owners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Honest yes/no with the conditions where it pays off — no hype."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does ai agents for small business take to show results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Realistic timeline, plus what to measure every week."
+      }
+    }
+  ]
+}
+```
 
 ## Conclusion
 - Recap the action plan in 3 bullets. End with one clear next step.
 
-_Generated by ai-blog-outline-generator — a writing skeleton, add your own examples, data and voice before publishing._
+_Generated by ai-blog-outline-generator v2 — a writing skeleton, add your own examples, data and voice before publishing._

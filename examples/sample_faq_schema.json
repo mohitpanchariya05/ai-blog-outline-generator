@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is ai agents for small business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI Agents for Small Business explained in 2–3 plain-English sentences, with one small real example."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does ai agents for small business cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give a realistic price range, label estimates as estimates, and link to the costs section of the article."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ai agents for small business worth it for small business owners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Honest yes/no with the conditions where it pays off — no hype."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does ai agents for small business take to show results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Realistic timeline, plus what to measure every week."
+      }
+    }
+  ]
+}
